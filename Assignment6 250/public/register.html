@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | ReDriven Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one"></div>
+    <div class="bg-shape bg-shape-two"></div>
+
+    <main class="auth-page container">
+      <section class="auth-card reveal">
+        <a class="auth-home" href="/">Back to Marketplace</a>
+        <p class="eyebrow">Create Account</p>
+        <h1>Register new account</h1>
+        <p class="auth-sub">Sign up to post listings and track your purchases.</p>
+
+        <form id="registerForm" class="auth-form">
+          <label>
+            Full Name
+            <input type="text" name="name" required maxlength="80" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required maxlength="120" />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required minlength="6" />
+          </label>
+          <button class="btn primary" type="submit">Register</button>
+          <p id="authMessage" class="form-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="/login.html?returnTo=/">Login</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

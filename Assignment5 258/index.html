@@ -1,0 +1,1138 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TrendHub - Complete E-Commerce Website</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background-attachment: fixed;
+                min-height: 100vh;
+            }
+            .main-content {
+                background-color: rgba(255, 255, 255, 0.95);
+                min-height: calc(100vh - 160px);
+                margin: 20px 0;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            }
+            .navbar-brand {
+                font-size: 1.5rem;
+                font-weight: bold;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .navbar {
+                background: rgba(255, 255, 255, 0.98) !important;
+                box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+                backdrop-filter: blur(10px);
+            }
+            .navbar-dark .navbar-nav .nav-link { color: #333 !important; font-weight: 500; transition: all 0.3s ease; }
+            .navbar-dark .navbar-nav .nav-link:hover { color: #667eea !important; transform: translateY(-2px); }
+            .hero-section {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                padding: 100px 0; min-height: 600px; display: flex; align-items: center;
+                border-radius: 15px; margin: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+                position: relative; overflow: hidden;
+            }
+            .hero-section::before {
+                content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+                background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%25" height="100%25" fill="url(%23grid)"/></svg>');
+                opacity: 0.5;
+            }
+            .hero-section .container { position: relative; z-index: 1; }
+            .hero-section h1 { animation: fadeInUp 1s ease-out; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+            @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+            .category-card {
+                transition: all 0.3s ease; cursor: pointer; border: none;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            }
+            .category-card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(102,126,234,0.3); }
+            .category-card i {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            }
+            .product-card {
+                transition: all 0.3s ease; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                height: 100%; overflow: hidden; background: white;
+            }
+            .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(102,126,234,0.3); }
+            .product-image { height: 250px; object-fit: cover; width: 100%; }
+            .product-card .card-body { display: flex; flex-direction: column; }
+            .product-card .btn { margin-top: auto; }
+            .price {
+                font-size: 1.5rem; font-weight: bold;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            }
+            .original-price { text-decoration: line-through; color: #6c757d; font-size: 1rem; }
+            .discount-badge {
+                position: absolute; top: 10px; right: 10px;
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold;
+            }
+            .step-item { display: flex; flex-direction: column; align-items: center; position: relative; }
+            .step-circle {
+                width: 50px; height: 50px; border-radius: 50%; background-color: #e9ecef; color: #6c757d;
+                display: flex; align-items: center; justify-content: center;
+                font-weight: bold; font-size: 1.2rem; margin-bottom: 10px; transition: all 0.3s ease;
+            }
+            .step-item.active .step-circle { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+            .step-label { font-size: 0.9rem; color: #6c757d; }
+            .step-item.active .step-label {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: bold;
+            }
+            .step-line { flex: 1; height: 2px; background-color: #e9ecef; margin: 0 10px; align-self: flex-start; margin-top: 25px; }
+            .success-icon i {
+                animation: scaleIn 0.5s ease-out;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            }
+            @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+            .btn { padding: 10px 20px; border-radius: 8px; transition: all 0.3s ease; font-weight: 500; }
+            .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; }
+            .btn-primary:hover { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+            .btn-success { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border: none; }
+            .btn-success:hover { background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(245,87,108,0.4); }
+            footer { margin-top: auto; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+            .modal-content { border-radius: 15px; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+            .modal-header { border-bottom: 1px solid #e9ecef; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 0; }
+            .modal-header .btn-close { filter: brightness(0) invert(1); }
+            .page-section { display: none; }
+            .page-section.active { display: block; }
+            .card { border-radius: 12px; border: none; }
+            .card-header { border-radius: 12px 12px 0 0 !important; }
+            @media (max-width: 768px) {
+                .hero-section { padding: 40px 0; text-align: center; margin: 10px; }
+                .hero-section h1 { font-size: 2rem; }
+                .product-image { height: 200px; }
+                .step-item { font-size: 0.8rem; }
+                .step-circle { width: 40px; height: 40px; font-size: 1rem; }
+                .main-content { margin: 10px 0; border-radius: 10px; }
+            }
+            .loading { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; }
+            @keyframes spin { to { transform: rotate(360deg); } }
+            .badge { padding: 5px 10px; border-radius: 12px; }
+            .bg-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; }
+            .text-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+            .rating { color: #ffc107; }
+            .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25); }
+            .sticky-top { top: 0; z-index: 1020; }
+            .text-truncate-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .nav-tabs .nav-link { color: #6c757d; border: none; border-bottom: 3px solid transparent; }
+            .nav-tabs .nav-link:hover { border-color: transparent; border-bottom-color: #dee2e6; }
+            .nav-tabs .nav-link.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; border-color: transparent; border-bottom-color: #667eea; background-color: transparent; }
+            .alert { border-radius: 10px; border: none; }
+            .bg-light { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important; }
+            .section-wrapper { background: white; border-radius: 12px; padding: 30px; margin: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
+            .sticky-card { top: 20px; }
+            .success-circle-icon { color: #667eea; }
+
+            /* Loading spinner overlay */
+            #products-loading {
+                text-align: center;
+                padding: 40px;
+                color: #667eea;
+            }
+            .spinner-border-purple {
+                color: #667eea;
+            }
+            /* API error banner */
+            #api-error-banner {
+                display: none;
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #dc3545;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 8px;
+                z-index: 9999;
+                font-weight: 500;
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- API Error Banner -->
+        <div id="api-error-banner">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <span id="api-error-msg">Could not connect to server. Make sure server.js is running on port 3000.</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="navigateTo('home')">
+                    <i class="fas fa-bolt me-2"></i>TrendHub
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" title="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('home')">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="navigateTo('cart')">
+                                <i class="fas fa-shopping-cart"></i> Cart
+                                <span class="badge bg-danger" id="cart-count">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('orders')">Orders</a></li>
+                        <li class="nav-item" id="login-nav">
+                            <a class="nav-link" href="#" onclick="navigateTo('login')">
+                                <i class="fas fa-user"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item d-none" id="logout-nav">
+                            <a class="nav-link" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page-section active">
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="display-4 fw-bold text-white mb-4">Welcome to TrendHub</h1>
+                            <p class="lead text-white mb-4">Discover the latest trends in electronics, fashion, and lifestyle. Your one-stop shop for everything trendy!</p>
+                            <a href="#products" class="btn btn-light btn-lg">Explore Now</a>
+                        </div>
+                        <div class="col-lg-6">
+                            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=400&fit=crop" alt="Shopping" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <h2 class="text-center mb-4">Shop by Category</h2>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card category-card text-center h-100">
+                                <div class="card-body"><i class="fas fa-laptop fa-3x mb-3"></i><h5 class="card-title">Electronics</h5></div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card category-card text-center h-100">
+                                <div class="card-body"><i class="fas fa-tshirt fa-3x mb-3"></i><h5 class="card-title">Fashion</h5></div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card category-card text-center h-100">
+                                <div class="card-body"><i class="fas fa-home fa-3x mb-3"></i><h5 class="card-title">Home & Living</h5></div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card category-card text-center h-100">
+                                <div class="card-body"><i class="fas fa-book fa-3x mb-3"></i><h5 class="card-title">Books</h5></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-5" id="products">
+                <div class="section-wrapper">
+                    <h2 class="text-center mb-4">Trending Products</h2>
+                    <!-- Loading Spinner -->
+                    <div id="products-loading">
+                        <div class="spinner-border spinner-border-purple" role="status"></div>
+                        <p class="mt-2">Loading products from database...</p>
+                    </div>
+                    <div class="row g-4" id="products-container"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div id="login-page" class="page-section">
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="card shadow">
+                                <div class="card-body p-5">
+                                    <ul class="nav nav-tabs mb-4" id="authTabs">
+                                        <li class="nav-item">
+                                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#login" type="button">Login</button>
+                                        </li>
+                                        <li class="nav-item">
+                                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#register" type="button">Register</button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane fade show active" id="login">
+                                            <h3 class="text-center mb-4">Login to Your Account</h3>
+                                            <form id="login-form">
+                                                <div class="mb-3">
+                                                    <label for="login-email" class="form-label">Email address</label>
+                                                    <input type="email" class="form-control" id="login-email" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="login-password" class="form-label">Password</label>
+                                                    <input type="password" class="form-control" id="login-password" required>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                                            </form>
+                                            <div id="login-error" class="alert alert-danger mt-3 d-none"></div>
+                                        </div>
+                                        <div class="tab-pane fade" id="register">
+                                            <h3 class="text-center mb-4">Create New Account</h3>
+                                            <form id="register-form">
+                                                <div class="mb-3">
+                                                    <label for="register-name" class="form-label">Full Name</label>
+                                                    <input type="text" class="form-control" id="register-name" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="register-email" class="form-label">Email address</label>
+                                                    <input type="email" class="form-control" id="register-email" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="register-phone" class="form-label">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="register-phone" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="register-password" class="form-label">Password</label>
+                                                    <input type="password" class="form-control" id="register-password" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="register-confirm-password" class="form-label">Confirm Password</label>
+                                                    <input type="password" class="form-control" id="register-confirm-password" required>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary w-100">Register</button>
+                                            </form>
+                                            <div id="register-error" class="alert alert-danger mt-3 d-none"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CART PAGE -->
+        <div id="cart-page" class="page-section">
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <h2 class="mb-4">Shopping Cart</h2>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div id="cart-items"></div>
+                            <div id="empty-cart" class="text-center py-5 d-none">
+                                <i class="fas fa-shopping-cart fa-5x text-muted mb-3"></i>
+                                <h4>Your cart is empty</h4>
+                                <p class="text-muted">Add some products to get started!</p>
+                                <a href="#" onclick="navigateTo('home')" class="btn btn-primary">Continue Shopping</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-4">Order Summary</h5>
+                                    <div class="d-flex justify-content-between mb-2"><span>Subtotal:</span><span id="cart-subtotal">₹0.00</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span>Shipping:</span><span id="cart-shipping">₹0.00</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span>GST (18%):</span><span id="cart-tax">₹0.00</span></div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <strong>Total:</strong>
+                                        <strong id="cart-total" class="text-primary">₹0.00</strong>
+                                    </div>
+                                    <button class="btn btn-primary w-100 mb-2" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                                    <a href="#" onclick="navigateTo('home')" class="btn btn-outline-primary w-100">Continue Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CHECKOUT PAGE -->
+        <div id="checkout-page" class="page-section">
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <h2 class="mb-4">Checkout</h2>
+                    <div class="row mb-5">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="step-item active" id="checkout-step-1"><div class="step-circle">1</div><div class="step-label">Shipping</div></div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="checkout-step-2"><div class="step-circle">2</div><div class="step-label">Payment</div></div>
+                                <div class="step-line"></div>
+                                <div class="step-item" id="checkout-step-3"><div class="step-circle">3</div><div class="step-label">Confirmation</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow mb-4" id="shipping-section">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-4">Shipping Address</h5>
+                                    <form id="shipping-form">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3"><label class="form-label">First Name *</label><input type="text" class="form-control" id="firstName" required></div>
+                                            <div class="col-md-6 mb-3"><label class="form-label">Last Name *</label><input type="text" class="form-control" id="lastName" required></div>
+                                        </div>
+                                        <div class="mb-3"><label class="form-label">Email *</label><input type="email" class="form-control" id="email" required></div>
+                                        <div class="mb-3"><label class="form-label">Phone Number *</label><input type="tel" class="form-control" id="phone" required></div>
+                                        <div class="mb-3"><label class="form-label">Address *</label><input type="text" class="form-control" id="address" placeholder="Street address" required></div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3"><label class="form-label">City *</label><input type="text" class="form-control" id="city" required></div>
+                                            <div class="col-md-6 mb-3"><label class="form-label">State *</label><input type="text" class="form-control" id="state" required></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3"><label class="form-label">Pincode *</label><input type="text" class="form-control" id="pincode" required></div>
+                                            <div class="col-md-6 mb-3"><label class="form-label">Country *</label><input type="text" class="form-control" id="country" value="India" required></div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Continue to Payment</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="card shadow mb-4 d-none" id="payment-section">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-4">Payment Method</h5>
+                                    <div class="mb-3">
+                                        <div class="form-check mb-3"><input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod" checked><label class="form-check-label" for="cod"><i class="fas fa-money-bill-wave me-2"></i>Cash on Delivery</label></div>
+                                        <div class="form-check mb-3"><input class="form-check-input" type="radio" name="paymentMethod" id="upi" value="upi"><label class="form-check-label" for="upi"><i class="fas fa-mobile-alt me-2"></i>UPI</label></div>
+                                        <div class="form-check mb-3"><input class="form-check-input" type="radio" name="paymentMethod" id="card" value="card"><label class="form-check-label" for="card"><i class="fas fa-credit-card me-2"></i>Credit/Debit Card</label></div>
+                                        <div class="form-check mb-3"><input class="form-check-input" type="radio" name="paymentMethod" id="netbanking" value="netbanking"><label class="form-check-label" for="netbanking"><i class="fas fa-university me-2"></i>Net Banking</label></div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-secondary" onclick="backToShipping()">Back</button>
+                                        <button class="btn btn-primary" onclick="placeOrder()">
+                                            <span id="place-order-text">Place Order</span>
+                                            <span id="place-order-loading" class="d-none"><span class="loading"></span> Placing...</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow sticky-top sticky-card">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-4">Order Summary</h5>
+                                    <div id="checkout-order-items" class="mb-3"></div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-2"><span>Subtotal:</span><span id="checkout-subtotal">₹0.00</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span>Shipping:</span><span id="checkout-shipping">₹0.00</span></div>
+                                    <div class="d-flex justify-content-between mb-2"><span>GST (18%):</span><span id="checkout-tax">₹0.00</span></div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-3"><strong>Total:</strong><strong id="checkout-total" class="text-primary">₹0.00</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONFIRMATION PAGE -->
+        <div id="confirmation-page" class="page-section">
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="text-center mb-5">
+                                <div class="success-icon mb-4">
+                                    <i class="fas fa-check-circle fa-5x success-circle-icon"></i>
+                                </div>
+                                <h2 class="mb-3">Order Placed Successfully!</h2>
+                                <p class="text-muted">Thank you for your purchase. Your order has been saved to the database.</p>
+                                <p class="fw-bold">Order ID: <span id="conf-order-id"></span></p>
+                            </div>
+                            <div class="card shadow mb-4">
+                                <div class="card-header text-white">
+                                    <h5 class="mb-0"><i class="fas fa-file-invoice me-2"></i>Order Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6"><p class="mb-1"><strong>Order Date:</strong></p><p id="conf-order-date"></p></div>
+                                        <div class="col-md-6"><p class="mb-1"><strong>Payment Method:</strong></p><p id="conf-payment-method"></p></div>
+                                    </div>
+                                    <h6 class="mb-3">Order Items:</h6>
+                                    <div id="conf-order-items" class="mb-4"></div>
+                                    <div class="border-top pt-3">
+                                        <div class="row">
+                                            <div class="col-md-8 ms-auto">
+                                                <div class="d-flex justify-content-between mb-2"><span>Subtotal:</span><span id="conf-subtotal"></span></div>
+                                                <div class="d-flex justify-content-between mb-2"><span>Shipping:</span><span id="conf-shipping"></span></div>
+                                                <div class="d-flex justify-content-between mb-2"><span>GST (18%):</span><span id="conf-tax"></span></div>
+                                                <hr>
+                                                <div class="d-flex justify-content-between"><strong class="h5">Total:</strong><strong class="h5 text-primary" id="conf-total"></strong></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card shadow mb-4">
+                                <div class="card-header text-white">
+                                    <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Shipping Address</h5>
+                                </div>
+                                <div class="card-body"><div id="conf-shipping-address"></div></div>
+                            </div>
+                            <div class="text-center mb-4">
+                                <button class="btn btn-primary btn-lg me-2" onclick="downloadInvoice()">
+                                    <i class="fas fa-download me-2"></i>Download Invoice
+                                </button>
+                                <a href="#" onclick="navigateTo('orders')" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-list me-2"></i>View All Orders
+                                </a>
+                            </div>
+                            <div class="text-center">
+                                <a href="#" onclick="navigateTo('home')" class="btn btn-success btn-lg">
+                                    <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ORDERS PAGE -->
+        <div id="orders-page" class="page-section">
+            <section class="py-5">
+                <div class="section-wrapper">
+                    <h2 class="mb-4">My Orders</h2>
+                    <div id="orders-loading" class="text-center py-4 d-none">
+                        <div class="spinner-border spinner-border-purple" role="status"></div>
+                        <p class="mt-2">Loading orders...</p>
+                    </div>
+                    <div id="orders-container"></div>
+                    <div id="no-orders" class="text-center py-5 d-none">
+                        <i class="fas fa-box-open fa-5x text-muted mb-3"></i>
+                        <h4>No orders yet</h4>
+                        <p class="text-muted">Start shopping to see your orders here!</p>
+                        <a href="#" onclick="navigateTo('home')" class="btn btn-primary">Start Shopping</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Order Details Modal -->
+        <div class="modal fade" id="orderModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Order Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" title="Close"></button>
+                    </div>
+                    <div class="modal-body" id="modal-order-details"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-dark py-4 mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6"><h5 class="fw-bold">TrendHub</h5><p>Your destination for trending products</p></div>
+                    <div class="col-md-6 text-md-end"><p>&copy; 2024 TrendHub. All rights reserved.</p></div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            // =============================================
+            //  API BASE URL — change port if needed
+            // =============================================
+            const API_BASE = 'http://localhost:3000/api';
+
+            // =============================================
+            //  API HELPER FUNCTIONS
+            // =============================================
+            async function apiFetch(path, options = {}) {
+                try {
+                    const res = await fetch(API_BASE + path, {
+                        headers: { 'Content-Type': 'application/json' },
+                        ...options
+                    });
+                    if (!res.ok) {
+                        const err = await res.json().catch(() => ({}));
+                        throw new Error(err.message || `Server error ${res.status}`);
+                    }
+                    return await res.json();
+                } catch (err) {
+                    showApiError(err.message);
+                    throw err;
+                }
+            }
+
+            function showApiError(msg) {
+                const banner = document.getElementById('api-error-banner');
+                document.getElementById('api-error-msg').textContent = msg || 'Server error. Is server.js running?';
+                banner.style.display = 'block';
+                setTimeout(() => { banner.style.display = 'none'; }, 5000);
+            }
+
+            // =============================================
+            //  NAVIGATION
+            // =============================================
+            function navigateTo(page) {
+                document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(page + '-page').classList.add('active');
+                if (page === 'home')         loadProducts();
+                else if (page === 'cart')    displayCart();
+                else if (page === 'checkout') loadCheckoutPage();
+                else if (page === 'orders')  loadOrders();
+                window.scrollTo(0, 0);
+            }
+
+            // =============================================
+            //  PRODUCTS — loaded from MongoDB via API
+            // =============================================
+            let productsCache = []; // cache so cart can use product details
+
+            async function loadProducts() {
+                const container = document.getElementById('products-container');
+                const loading  = document.getElementById('products-loading');
+                container.innerHTML = '';
+                loading.style.display = 'block';
+                try {
+                    const products = await apiFetch('/products');
+                    productsCache = products;
+                    loading.style.display = 'none';
+                    if (!products.length) {
+                        container.innerHTML = '<div class="col-12 text-center text-muted py-5"><i class="fas fa-box-open fa-3x mb-3"></i><p>No products found. Add some via POST /api/products</p></div>';
+                        return;
+                    }
+                    products.forEach(p => container.appendChild(createProductCard(p)));
+                } catch {
+                    loading.style.display = 'none';
+                    container.innerHTML = '<div class="col-12 text-center text-danger py-5"><i class="fas fa-plug fa-3x mb-3"></i><p>Failed to load products. Make sure server.js is running.</p></div>';
+                }
+            }
+
+            function createProductCard(product) {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4 col-xl-3';
+                const stars = '★'.repeat(Math.floor(product.rating || 0)) + '☆'.repeat(5 - Math.floor(product.rating || 0));
+                const id = product._id || product.id;
+                col.innerHTML = `
+                    <div class="card product-card">
+                        ${product.discount > 0 ? `<div class="discount-badge">${product.discount}% OFF</div>` : ''}
+                        <img src="${product.image}" class="card-img-top product-image" alt="${product.name}" onerror="this.src='https://via.placeholder.com/400x250?text=No+Image'">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">${product.category}</span>
+                            <h5 class="card-title">${product.name}</h5>
+                            <div class="rating mb-2">${stars} <small class="text-muted">(${product.rating || 0})</small></div>
+                            <p class="card-text text-truncate-2">${product.description}</p>
+                            <div class="mb-3">
+                                <span class="price">₹${product.price.toLocaleString('en-IN')}</span>
+                                ${product.originalPrice > product.price ? `<span class="original-price ms-2">₹${product.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="addToCart('${id}')">
+                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>`;
+                return col;
+            }
+
+            // =============================================
+            //  CART — stored in localStorage (client side)
+            //  Each cart item stores the full product object
+            // =============================================
+            function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
+            function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); updateCartCount(); }
+
+            function addToCart(productId) {
+                const product = productsCache.find(p => (p._id || p.id) === productId);
+                if (!product) { showToast('Product not found!'); return; }
+                const cart = getCart();
+                const existing = cart.find(i => i._id === productId || i.id === productId);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ ...product, _id: productId, quantity: 1 });
+                }
+                saveCart(cart);
+                showToast('Product added to cart!');
+            }
+
+            function updateCartCount() {
+                const total = getCart().reduce((s, i) => s + i.quantity, 0);
+                document.querySelectorAll('#cart-count').forEach(el => el.textContent = total);
+            }
+
+            function displayCart() {
+                const cart = getCart();
+                const container = document.getElementById('cart-items');
+                const emptyMsg  = document.getElementById('empty-cart');
+                if (!cart.length) {
+                    container.innerHTML = '';
+                    emptyMsg.classList.remove('d-none');
+                    updateCartSummary();
+                    return;
+                }
+                emptyMsg.classList.add('d-none');
+                container.innerHTML = cart.map((item, i) => `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-2"><img src="${item.image}" alt="${item.name}" class="img-fluid rounded" onerror="this.src='https://via.placeholder.com/80'"></div>
+                                <div class="col-md-4"><h5 class="mb-0">${item.name}</h5><small class="text-muted">${item.category}</small></div>
+                                <div class="col-md-2"><p class="mb-0 fw-bold">₹${item.price.toLocaleString('en-IN')}</p></div>
+                                <div class="col-md-3">
+                                    <div class="input-group">
+                                        <button class="btn btn-outline-secondary" onclick="updateQuantity(${i}, -1)"><i class="fas fa-minus"></i></button>
+                                        <input type="text" class="form-control text-center" value="${item.quantity}" readonly>
+                                        <button class="btn btn-outline-secondary" onclick="updateQuantity(${i}, 1)"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <button class="btn btn-danger btn-sm" onclick="removeFromCart(${i})"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`).join('');
+                updateCartSummary();
+            }
+
+            function updateCartSummary() {
+                const cart = getCart();
+                const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+                const shipping = subtotal > 0 ? (subtotal > 5000 ? 0 : 100) : 0;
+                const tax = subtotal * 0.18;
+                const total = subtotal + shipping + tax;
+                document.getElementById('cart-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                document.getElementById('cart-shipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : '₹' + shipping.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                document.getElementById('cart-tax').textContent = '₹' + tax.toLocaleString('en-IN', {minimumFractionDigits: 2});
+                document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN', {minimumFractionDigits: 2});
+            }
+
+            function updateQuantity(index, change) {
+                const cart = getCart();
+                cart[index].quantity += change;
+                if (cart[index].quantity <= 0) cart.splice(index, 1);
+                saveCart(cart);
+                displayCart();
+            }
+
+            function removeFromCart(index) {
+                if (!confirm('Remove this item?')) return;
+                const cart = getCart();
+                cart.splice(index, 1);
+                saveCart(cart);
+                displayCart();
+            }
+
+            function proceedToCheckout() {
+                if (!getCart().length) { alert('Your cart is empty!'); return; }
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (!user || !user.loggedIn) { alert('Please login to proceed to checkout'); navigateTo('login'); return; }
+                navigateTo('checkout');
+            }
+
+            // =============================================
+            //  AUTH — login / register via API
+            // =============================================
+            async function handleLogin(e) {
+                e.preventDefault();
+                const email    = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const errEl    = document.getElementById('login-error');
+                errEl.classList.add('d-none');
+                try {
+                    const data = await apiFetch('/auth/login', {
+                        method: 'POST',
+                        body: JSON.stringify({ email, password })
+                    });
+                    localStorage.setItem('user', JSON.stringify({ ...data.user, loggedIn: true, token: data.token }));
+                    showToast('Login successful!');
+                    navigateTo('home');
+                    checkLoginStatus();
+                } catch (err) {
+                    errEl.textContent = err.message || 'Login failed';
+                    errEl.classList.remove('d-none');
+                }
+            }
+
+            async function handleRegister(e) {
+                e.preventDefault();
+                const name     = document.getElementById('register-name').value;
+                const email    = document.getElementById('register-email').value;
+                const phone    = document.getElementById('register-phone').value;
+                const password = document.getElementById('register-password').value;
+                const confirm  = document.getElementById('register-confirm-password').value;
+                const errEl    = document.getElementById('register-error');
+                errEl.classList.add('d-none');
+                if (password !== confirm) { errEl.textContent = 'Passwords do not match!'; errEl.classList.remove('d-none'); return; }
+                try {
+                    const data = await apiFetch('/auth/register', {
+                        method: 'POST',
+                        body: JSON.stringify({ name, email, phone, password })
+                    });
+                    localStorage.setItem('user', JSON.stringify({ ...data.user, loggedIn: true, token: data.token }));
+                    showToast('Registration successful!');
+                    navigateTo('home');
+                    checkLoginStatus();
+                } catch (err) {
+                    errEl.textContent = err.message || 'Registration failed';
+                    errEl.classList.remove('d-none');
+                }
+            }
+
+            function checkLoginStatus() {
+                const user = JSON.parse(localStorage.getItem('user'));
+                document.getElementById('login-nav').classList.toggle('d-none', !!(user && user.loggedIn));
+                document.getElementById('logout-nav').classList.toggle('d-none', !(user && user.loggedIn));
+            }
+
+            function logout() {
+                if (!confirm('Are you sure you want to logout?')) return;
+                localStorage.removeItem('user');
+                navigateTo('home');
+                checkLoginStatus();
+            }
+
+            // =============================================
+            //  CHECKOUT
+            // =============================================
+            function loadCheckoutPage() {
+                const cart = getCart();
+                const orderItemsContainer = document.getElementById('checkout-order-items');
+                let subtotal = 0;
+                let html = '';
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    html += `
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <img src="${item.image}" alt="${item.name}" class="rounded me-2" style="width:50px;height:50px;object-fit:cover;">
+                                <div><small class="d-block">${item.name}</small><small class="text-muted">Qty: ${item.quantity}</small></div>
+                            </div>
+                            <small>₹${(item.price * item.quantity).toLocaleString('en-IN')}</small>
+                        </div>`;
+                });
+                orderItemsContainer.innerHTML = html;
+                const shipping = subtotal > 5000 ? 0 : 100;
+                const tax = subtotal * 0.18;
+                const total = subtotal + shipping + tax;
+                document.getElementById('checkout-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('checkout-shipping').textContent = shipping === 0 ? 'FREE' : '₹' + shipping.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('checkout-tax').textContent      = '₹' + tax.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('checkout-total').textContent    = '₹' + total.toLocaleString('en-IN', {minimumFractionDigits:2});
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (user) {
+                    document.getElementById('email').value = user.email || '';
+                    const parts = (user.name || '').split(' ');
+                    document.getElementById('firstName').value = parts[0] || '';
+                    document.getElementById('lastName').value  = parts.slice(1).join(' ') || '';
+                    document.getElementById('phone').value     = user.phone || '';
+                }
+                document.getElementById('shipping-section').classList.remove('d-none');
+                document.getElementById('payment-section').classList.add('d-none');
+                document.getElementById('checkout-step-1').classList.add('active');
+                document.getElementById('checkout-step-2').classList.remove('active');
+            }
+
+            function backToShipping() {
+                document.getElementById('payment-section').classList.add('d-none');
+                document.getElementById('shipping-section').classList.remove('d-none');
+                document.getElementById('checkout-step-2').classList.remove('active');
+            }
+
+            // =============================================
+            //  PLACE ORDER — saves to MongoDB via API
+            // =============================================
+            async function placeOrder() {
+                const cart = getCart();
+                const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+                const user = JSON.parse(localStorage.getItem('user'));
+
+                let subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+                const shipping = subtotal > 5000 ? 0 : 100;
+                const tax = subtotal * 0.18;
+                const total = subtotal + shipping + tax;
+
+                const orderPayload = {
+                    customer: {
+                        name:    user ? user.name  : window.shippingData.firstName + ' ' + window.shippingData.lastName,
+                        email:   user ? user.email : window.shippingData.email,
+                        userId:  user ? user._id   : null
+                    },
+                    items: cart.map(i => ({
+                        productId: i._id || i.id,
+                        name:      i.name,
+                        price:     i.price,
+                        qty:       i.quantity,
+                        image:     i.image,
+                        category:  i.category
+                    })),
+                    shippingAddress: window.shippingData,
+                    paymentMethod,
+                    subtotal, shipping, tax, total,
+                    status: 'Processing'
+                };
+
+                // Show loading state
+                document.getElementById('place-order-text').classList.add('d-none');
+                document.getElementById('place-order-loading').classList.remove('d-none');
+
+                try {
+                    const saved = await apiFetch('/orders', {
+                        method: 'POST',
+                        body: JSON.stringify(orderPayload)
+                    });
+
+                    // Clear cart
+                    saveCart([]);
+
+                    // Store for confirmation page
+                    localStorage.setItem('lastOrder', JSON.stringify({ ...orderPayload, id: saved.order._id || saved.order.id, date: new Date().toISOString() }));
+
+                    loadConfirmationPage();
+                    navigateTo('confirmation');
+                } catch {
+                    // Error already shown via apiFetch
+                } finally {
+                    document.getElementById('place-order-text').classList.remove('d-none');
+                    document.getElementById('place-order-loading').classList.add('d-none');
+                }
+            }
+
+            // =============================================
+            //  CONFIRMATION PAGE
+            // =============================================
+            function loadConfirmationPage() {
+                const order = JSON.parse(localStorage.getItem('lastOrder'));
+                if (!order) return;
+                document.getElementById('conf-order-id').textContent = order.id || order._id;
+                document.getElementById('conf-order-date').textContent = new Date(order.date).toLocaleDateString('en-IN', {year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+                const paymentLabels = { cod:'Cash on Delivery', upi:'UPI', card:'Credit/Debit Card', netbanking:'Net Banking' };
+                document.getElementById('conf-payment-method').textContent = paymentLabels[order.paymentMethod] || order.paymentMethod;
+                document.getElementById('conf-order-items').innerHTML = order.items.map(item => `
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.image}" alt="${item.name}" class="rounded me-3" style="width:80px;height:80px;object-fit:cover;">
+                            <div>
+                                <h6 class="mb-1">${item.name}</h6>
+                                <small class="text-muted">${item.category}</small>
+                                <p class="mb-0">Quantity: ${item.qty || item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <p class="mb-0">₹${item.price.toLocaleString('en-IN')}</p>
+                            <p class="fw-bold mb-0">₹${(item.price * (item.qty || item.quantity)).toLocaleString('en-IN')}</p>
+                        </div>
+                    </div>`).join('');
+                document.getElementById('conf-subtotal').textContent = '₹' + order.subtotal.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('conf-shipping').textContent = order.shipping === 0 ? 'FREE' : '₹' + order.shipping.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('conf-tax').textContent      = '₹' + order.tax.toLocaleString('en-IN', {minimumFractionDigits:2});
+                document.getElementById('conf-total').textContent    = '₹' + order.total.toLocaleString('en-IN', {minimumFractionDigits:2});
+                const addr = order.shippingAddress || {};
+                document.getElementById('conf-shipping-address').innerHTML = `
+                    <p class="mb-1"><strong>${addr.firstName || ''} ${addr.lastName || ''}</strong></p>
+                    <p class="mb-1">${addr.address || ''}</p>
+                    <p class="mb-1">${addr.city || ''}, ${addr.state || ''} - ${addr.pincode || ''}</p>
+                    <p class="mb-1">${addr.country || ''}</p>
+                    <p class="mb-1"><strong>Phone:</strong> ${addr.phone || ''}</p>
+                    <p class="mb-0"><strong>Email:</strong> ${addr.email || ''}</p>`;
+            }
+
+            function downloadInvoice() {
+                const order = JSON.parse(localStorage.getItem('lastOrder'));
+                if (!order) return;
+                let content = `================================\n       TRENDHUB INVOICE\n================================\n\nOrder ID: ${order.id || order._id}\nDate: ${new Date(order.date).toLocaleString('en-IN')}\n\nBILLING TO:\n${order.shippingAddress.firstName} ${order.shippingAddress.lastName}\n${order.shippingAddress.address}\n${order.shippingAddress.city}, ${order.shippingAddress.state} - ${order.shippingAddress.pincode}\nPhone: ${order.shippingAddress.phone}\nEmail: ${order.shippingAddress.email}\n\n================================\nITEMS:\n================================\n\n`;
+                order.items.forEach(item => { content += `${item.name}\nQty: ${item.qty || item.quantity} × ₹${item.price.toLocaleString('en-IN')} = ₹${(item.price * (item.qty || item.quantity)).toLocaleString('en-IN')}\n\n`; });
+                content += `================================\nSUMMARY:\n================================\n\nSubtotal:  ₹${order.subtotal.toLocaleString('en-IN',{minimumFractionDigits:2})}\nShipping:  ₹${order.shipping.toLocaleString('en-IN',{minimumFractionDigits:2})}\nGST(18%):  ₹${order.tax.toLocaleString('en-IN',{minimumFractionDigits:2})}\n--------------------------------\nTOTAL:     ₹${order.total.toLocaleString('en-IN',{minimumFractionDigits:2})}\n\nThank you for shopping with TrendHub!\n`;
+                const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([content], {type:'text/plain'})), download: `Invoice_${order.id || order._id}.txt` });
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            }
+
+            // =============================================
+            //  ORDERS — loaded from MongoDB via API
+            // =============================================
+            async function loadOrders() {
+                const user = JSON.parse(localStorage.getItem('user'));
+                const container = document.getElementById('orders-container');
+                const noOrders  = document.getElementById('no-orders');
+                const loading   = document.getElementById('orders-loading');
+
+                container.innerHTML = '';
+                noOrders.classList.add('d-none');
+                loading.classList.remove('d-none');
+
+                try {
+                    // If logged in, get user-specific orders; else get all
+                    const path = user && user._id ? `/orders?userId=${user._id}` : '/orders';
+                    const orders = await apiFetch(path);
+                    loading.classList.add('d-none');
+
+                    if (!orders.length) { noOrders.classList.remove('d-none'); return; }
+
+                    orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                    const statusColors = { Processing:'primary', Shipped:'info', Delivered:'success', Cancelled:'danger' };
+                    orders.forEach((order, i) => {
+                        const card = document.createElement('div');
+                        card.className = 'card mb-3 shadow-sm';
+                        card.innerHTML = `
+                            <div class="card-header bg-light">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3"><small class="text-muted d-block">Order ID</small><strong>${order._id || order.id}</strong></div>
+                                    <div class="col-md-3"><small class="text-muted d-block">Date</small><span>${new Date(order.createdAt).toLocaleDateString('en-IN')}</span></div>
+                                    <div class="col-md-3"><small class="text-muted d-block">Total</small><strong class="text-primary">₹${order.total.toLocaleString('en-IN', {minimumFractionDigits:2})}</strong></div>
+                                    <div class="col-md-3"><span class="badge bg-${statusColors[order.status] || 'secondary'}">${order.status}</span></div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h6 class="mb-3">Items (${order.items.length})</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            ${order.items.slice(0,3).map(item => `<img src="${item.image}" alt="${item.name}" class="rounded" style="width:60px;height:60px;object-fit:cover;" title="${item.name}">`).join('')}
+                                            ${order.items.length > 3 ? `<div class="d-flex align-items-center justify-content-center bg-light rounded" style="width:60px;height:60px;"><span class="text-muted">+${order.items.length-3}</span></div>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end">
+                                        <button class="btn btn-outline-primary btn-sm mb-2" onclick="viewOrderDetails('${order._id || order.id}')">
+                                            <i class="fas fa-eye me-1"></i> View Details
+                                        </button><br>
+                                        <button class="btn btn-outline-secondary btn-sm" onclick="downloadOrderInvoiceById('${order._id || order.id}')">
+                                            <i class="fas fa-download me-1"></i> Invoice
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        container.appendChild(card);
+                    });
+                } catch {
+                    loading.classList.add('d-none');
+                    container.innerHTML = '<div class="text-center text-danger py-4"><i class="fas fa-plug fa-2x mb-2"></i><p>Could not load orders. Is the server running?</p></div>';
+                }
+            }
+
+            let ordersCache = [];
+            async function viewOrderDetails(orderId) {
+                try {
+                    const order = await apiFetch(`/orders/${orderId}`);
+                    ordersCache[orderId] = order;
+                    const addr = order.shippingAddress || {};
+                    document.getElementById('modal-order-details').innerHTML = `
+                        <div class="mb-4">
+                            <h6>Order Information</h6>
+                            <p class="mb-1"><strong>Order ID:</strong> ${order._id || order.id}</p>
+                            <p class="mb-1"><strong>Date:</strong> ${new Date(order.createdAt).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</p>
+                            <p class="mb-1"><strong>Status:</strong> <span class="badge bg-primary">${order.status}</span></p>
+                        </div>
+                        <div class="mb-4">
+                            <h6>Items</h6>
+                            ${order.items.map(item => `
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                    <div class="d-flex align-items-center">
+                                        <img src="${item.image}" alt="${item.name}" class="rounded me-3" style="width:80px;height:80px;object-fit:cover;">
+                                        <div><h6 class="mb-1">${item.name}</h6><small class="text-muted">${item.category}</small><p class="mb-0">Qty: ${item.qty}</p></div>
+                                    </div>
+                                    <div class="text-end"><p class="mb-0">₹${item.price.toLocaleString('en-IN')}</p><p class="fw-bold mb-0">₹${(item.price*item.qty).toLocaleString('en-IN')}</p></div>
+                                </div>`).join('')}
+                        </div>
+                        <div class="mb-4">
+                            <h6>Shipping Address</h6>
+                            <p class="mb-1">${addr.firstName||''} ${addr.lastName||''}</p>
+                            <p class="mb-1">${addr.address||''}</p>
+                            <p class="mb-1">${addr.city||''}, ${addr.state||''} - ${addr.pincode||''}</p>
+                            <p class="mb-1"><strong>Phone:</strong> ${addr.phone||''}</p>
+                        </div>
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between mb-2"><span>Subtotal:</span><span>₹${order.subtotal.toLocaleString('en-IN',{minimumFractionDigits:2})}</span></div>
+                            <div class="d-flex justify-content-between mb-2"><span>Shipping:</span><span>${order.shipping===0?'FREE':'₹'+order.shipping.toLocaleString('en-IN',{minimumFractionDigits:2})}</span></div>
+                            <div class="d-flex justify-content-between mb-2"><span>GST (18%):</span><span>₹${order.tax.toLocaleString('en-IN',{minimumFractionDigits:2})}</span></div>
+                            <hr>
+                            <div class="d-flex justify-content-between"><strong class="h5">Total:</strong><strong class="h5 text-primary">₹${order.total.toLocaleString('en-IN',{minimumFractionDigits:2})}</strong></div>
+                        </div>`;
+                    new bootstrap.Modal(document.getElementById('orderModal')).show();
+                } catch { /* error banner shown */ }
+            }
+
+            async function downloadOrderInvoiceById(orderId) {
+                try {
+                    const order = ordersCache[orderId] || await apiFetch(`/orders/${orderId}`);
+                    let content = `================================\n       TRENDHUB INVOICE\n================================\n\nOrder ID: ${order._id||order.id}\nDate: ${new Date(order.createdAt).toLocaleString('en-IN')}\nStatus: ${order.status}\n\nBILLING TO:\n${(order.shippingAddress||{}).firstName||''} ${(order.shippingAddress||{}).lastName||''}\n${(order.shippingAddress||{}).address||''}\n${(order.shippingAddress||{}).city||''}, ${(order.shippingAddress||{}).state||''} - ${(order.shippingAddress||{}).pincode||''}\n\n================================\nITEMS:\n================================\n\n`;
+                    order.items.forEach(item => { content += `${item.name}\nQty: ${item.qty} × ₹${item.price.toLocaleString('en-IN')} = ₹${(item.price*item.qty).toLocaleString('en-IN')}\n\n`; });
+                    content += `TOTAL: ₹${order.total.toLocaleString('en-IN',{minimumFractionDigits:2})}\n\nThank you for shopping with TrendHub!\n`;
+                    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([content],{type:'text/plain'})), download:`Invoice_${order._id||order.id}.txt` });
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                } catch { /* error banner shown */ }
+            }
+
+            // =============================================
+            //  TOAST
+            // =============================================
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'position-fixed top-0 end-0 p-3';
+                toast.style.zIndex = '9999';
+                toast.innerHTML = `
+                    <div class="toast show" role="alert">
+                        <div class="toast-header text-white" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong class="me-auto">TrendHub</strong>
+                            <button type="button" class="btn-close btn-close-white" onclick="this.closest('.position-fixed').remove()"></button>
+                        </div>
+                        <div class="toast-body">${message}</div>
+                    </div>`;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+
+            // =============================================
+            //  INIT
+            // =============================================
+            document.addEventListener('DOMContentLoaded', function () {
+                loadProducts();
+                updateCartCount();
+                checkLoginStatus();
+
+                document.getElementById('login-form').addEventListener('submit', handleLogin);
+                document.getElementById('register-form').addEventListener('submit', handleRegister);
+
+                document.getElementById('shipping-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    window.shippingData = {
+                        firstName: document.getElementById('firstName').value,
+                        lastName:  document.getElementById('lastName').value,
+                        email:     document.getElementById('email').value,
+                        phone:     document.getElementById('phone').value,
+                        address:   document.getElementById('address').value,
+                        city:      document.getElementById('city').value,
+                        state:     document.getElementById('state').value,
+                        pincode:   document.getElementById('pincode').value,
+                        country:   document.getElementById('country').value
+                    };
+                    document.getElementById('shipping-section').classList.add('d-none');
+                    document.getElementById('payment-section').classList.remove('d-none');
+                    document.getElementById('checkout-step-2').classList.add('active');
+                    window.scrollTo(0, 0);
+                });
+            });
+        </script>
+    </body>
+    </html>

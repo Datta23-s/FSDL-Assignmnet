@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReDriven Market | Used Cars, Bikes & More</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one"></div>
+    <div class="bg-shape bg-shape-two"></div>
+
+    <header class="hero">
+      <nav class="nav container">
+        <div class="brand">ReDriven Market</div>
+        <div class="nav-actions">
+          <a class="btn ghost" id="loginLink" href="/login.html?returnTo=/">Login</a>
+          <a class="btn ghost" id="registerLink" href="/register.html?returnTo=/">Register</a>
+          <button class="profile-icon hidden" id="profileMenuBtn" type="button" aria-label="Open profile menu">
+            U
+          </button>
+          <button class="btn ghost hidden" id="logoutBtn" type="button">Logout</button>
+          <a class="btn ghost" href="#sell">Sell Your Item</a>
+        </div>
+      </nav>
+
+      <section class="hero-content container">
+        <p class="eyebrow">Trusted Pre-Owned Marketplace</p>
+        <h1>
+          Buy and Sell Used Cars, Bikes, Electronics, and More with Confidence
+        </h1>
+        <p class="hero-text">
+          Explore verified listings with transparent details and connect directly
+          with sellers in your city.
+        </p>
+        <div class="hero-actions">
+          <a href="#market" class="btn primary">Browse Listings</a>
+          <a href="#sell" class="btn secondary">Post an Item</a>
+        </div>
+      </section>
+    </header>
+
+    <main class="container">
+      <section id="profilePanel" class="panel profile-panel hidden reveal">
+        <div class="section-heading">
+          <h2>My Profile</h2>
+          <p>Account details and checkout history.</p>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-card">
+            <p>Name</p>
+            <h3 id="profileName">-</h3>
+          </div>
+          <div class="profile-card">
+            <p>Email</p>
+            <h3 id="profileEmail">-</h3>
+          </div>
+        </div>
+        <div class="section-heading purchases-heading">
+          <h3>My Purchases</h3>
+          <p id="purchaseCountLabel">0 checkout item(s)</p>
+        </div>
+        <div id="myPurchasesGrid" class="purchases-grid"></div>
+      </section>
+
+      <section id="market" class="panel filters-panel reveal">
+        <div class="section-heading">
+          <h2>Marketplace</h2>
+          <p>Filter quickly and find the right deal.</p>
+        </div>
+
+        <form id="filtersForm" class="filters-grid">
+          <label>
+            Search
+            <input type="text" name="q" placeholder="Car model, brand, keyword" />
+          </label>
+          <label>
+            Category
+            <select name="category">
+              <option value="all">All</option>
+              <option value="car">Car</option>
+              <option value="bike">Bike</option>
+              <option value="electronics">Electronics</option>
+              <option value="furniture">Furniture</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            Min Price
+            <input type="number" name="minPrice" min="0" placeholder="0" />
+          </label>
+          <label>
+            Max Price
+            <input type="number" name="maxPrice" min="0" placeholder="2000000" />
+          </label>
+          <label>
+            Location
+            <input type="text" name="location" placeholder="Mumbai, Pune..." />
+          </label>
+          <label>
+            Status
+            <select name="isSold">
+              <option value="">Any</option>
+              <option value="false">Available</option>
+              <option value="true">Sold</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <section class="stats reveal">
+        <div class="stat-card">
+          <p>Total Listings</p>
+          <h3 id="totalCount">0</h3>
+        </div>
+        <div class="stat-card">
+          <p>Available Now</p>
+          <h3 id="availableCount">0</h3>
+        </div>
+        <div class="stat-card">
+          <p>Categories</p>
+          <h3 id="categoryCount">0</h3>
+        </div>
+      </section>
+
+      <section class="panel listings-panel reveal">
+        <div class="section-heading">
+          <h2>Latest Listings</h2>
+          <p id="resultsLabel">Loading listings...</p>
+        </div>
+        <div id="listingsGrid" class="listings-grid"></div>
+      </section>
+
+      <section id="sell" class="panel form-panel reveal">
+        <div class="section-heading">
+          <h2>Post Your Item</h2>
+          <p>Fill the details to publish your listing instantly.</p>
+        </div>
+
+        <form id="listingForm" class="form-grid">
+          <label>
+            Title
+            <input type="text" name="title" required maxlength="120" />
+          </label>
+          <label>
+            Category
+            <select name="category" required>
+              <option value="car">Car</option>
+              <option value="bike">Bike</option>
+              <option value="electronics">Electronics</option>
+              <option value="furniture">Furniture</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            Brand
+            <input type="text" name="brand" maxlength="80" />
+          </label>
+          <label>
+            Year
+            <input type="number" name="year" min="1980" max="2100" />
+          </label>
+          <label>
+            Price (INR)
+            <input type="number" name="price" min="0" required />
+          </label>
+          <label>
+            Location
+            <input type="text" name="location" required maxlength="120" />
+          </label>
+          <label>
+            Mileage / Usage
+            <input type="text" name="mileageOrUsage" maxlength="120" />
+          </label>
+          <label>
+            Image URL
+            <input type="url" name="imageUrl" placeholder="https://..." />
+          </label>
+          <label>
+            Seller Name
+            <input type="text" name="sellerName" required maxlength="80" />
+          </label>
+          <label>
+            Seller Phone
+            <input type="text" name="sellerPhone" required maxlength="20" />
+          </label>
+          <label class="full-width">
+            Description
+            <textarea name="description" rows="4" maxlength="1000"></textarea>
+          </label>
+          <button class="btn primary full-width" type="submit">Post Listing</button>
+          <p id="formMessage" class="form-message full-width"></p>
+        </form>
+      </section>
+    </main>
+
+    <div id="buyModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="buyModalTitle">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow modal-eyebrow">Secure Checkout</p>
+            <h2 id="buyModalTitle">Buy this item</h2>
+          </div>
+          <button id="closeBuyModal" class="icon-btn" type="button" aria-label="Close checkout form">×</button>
+        </div>
+
+        <div class="checkout-summary">
+          <p id="buyItemName" class="checkout-title"></p>
+          <p id="buyItemPrice" class="checkout-price"></p>
+        </div>
+
+        <form id="buyForm" class="form-grid checkout-form">
+          <input type="hidden" name="listingId" />
+          <div class="checkout-section full-width">
+            <h3>Buyer Details</h3>
+          </div>
+          <label>
+            Your Name
+            <input type="text" name="buyerName" required maxlength="80" />
+          </label>
+          <label>
+            Phone
+            <input type="text" name="buyerPhone" required maxlength="20" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="buyerEmail" maxlength="120" />
+          </label>
+          <label>
+            City / Location
+            <input type="text" name="buyerLocation" required maxlength="120" />
+          </label>
+          <div class="checkout-section full-width">
+            <h3>Payment Details</h3>
+            <p class="checkout-note">Choose a payment method and add a reference if required.</p>
+          </div>
+          <label>
+            Payment Method
+            <select id="paymentMethod" name="paymentMethod" required>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+              <option value="cash">Cash on Delivery</option>
+              <option value="bank_transfer">Bank Transfer</option>
+            </select>
+          </label>
+          <label id="paymentReferenceGroup">
+            Transaction / Reference ID
+            <input type="text" name="paymentReference" maxlength="80" placeholder="UPI ref or transaction id" />
+          </label>
+          <div id="upiInfo" class="payment-info full-width">
+            <div class="upi-qr-card">
+              <div class="upi-qr-box">QR</div>
+              <strong>UPI ID</strong>
+              <p>redriven@upi</p>
+            </div>
+            <div>
+              <strong>How to pay</strong>
+              <p>Open any UPI app, scan the QR placeholder, and add the reference ID here.</p>
+            </div>
+          </div>
+          <div id="cardFields" class="payment-info full-width hidden">
+            <label>
+              Cardholder Name
+              <input type="text" name="cardHolderName" maxlength="80" placeholder="Name on card" />
+            </label>
+            <label>
+              Last 4 Digits
+              <input type="text" name="cardLast4" maxlength="4" inputmode="numeric" placeholder="1234" />
+            </label>
+          </div>
+          <div id="cashInfo" class="payment-info full-width hidden">
+            <div>
+              <strong>Cash on Delivery</strong>
+              <p>Pay the seller when you receive the vehicle.</p>
+            </div>
+          </div>
+          <button class="btn primary full-width" type="submit">Confirm Purchase</button>
+          <p id="buyFormMessage" class="form-message full-width"></p>
+        </form>
+      </div>
+    </div>
+
+    <section id="receiptPanel" class="panel receipt-panel hidden container">
+      <div class="receipt-header">
+        <div>
+          <p class="eyebrow">Order Receipt</p>
+          <h2>Purchase confirmed</h2>
+        </div>
+        <button id="backToMarketplace" class="btn ghost" type="button">Back to Marketplace</button>
+      </div>
+      <div id="receiptContent" class="receipt-grid"></div>
+    </section>
+
+    <template id="listingCardTemplate">
+      <article class="listing-card">
+        <div class="listing-image-wrap">
+          <img class="listing-image" alt="Listing image" />
+          <span class="pill category-pill"></span>
+        </div>
+        <div class="listing-content">
+          <div class="title-row">
+            <h3 class="listing-title"></h3>
+            <span class="pill status-pill"></span>
+          </div>
+          <p class="listing-meta"></p>
+          <p class="listing-description"></p>
+          <div class="listing-footer">
+            <strong class="listing-price"></strong>
+            <div class="card-actions">
+              <button class="btn tiny buy-now-btn" type="button"></button>
+              <button class="btn tiny toggle-status-btn" type="button"></button>
+            </div>
+          </div>
+          <p class="seller-line"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

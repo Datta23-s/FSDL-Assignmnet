@@ -1,0 +1,49 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding-block: 2rem;
+}
+
+.auth-card {
+  width: min(520px, 100%);
+  border: 1px solid rgba(30, 31, 33, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 22px;
+  box-shadow: 0 16px 30px rgba(32, 32, 32, 0.1);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.auth-home {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  color: #1f4c5b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-sub {
+  color: #5f646b;
+  margin: 0.7rem 0 1rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.auth-form .btn {
+  margin-top: 0.4rem;
+}
+
+.auth-switch {
+  margin: 1rem 0 0;
+  color: #5f646b;
+}
+
+.auth-switch a {
+  color: #bd4c24;
+  font-weight: 600;
+}

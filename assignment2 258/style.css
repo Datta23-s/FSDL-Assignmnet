@@ -1,0 +1,120 @@
+:root{
+  --accent:#7c7cff;
+  --glass:rgba(255,255,255,0.12);
+  --border:rgba(255,255,255,0.25);
+}
+
+*{font-family:'Poppins',sans-serif}
+
+body{
+  margin:0;
+  color:#fff;
+  background:#0b1020;
+  overflow-x:hidden;
+}
+
+.bg-animation{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #7c7cff55, transparent 40%),
+    radial-gradient(circle at 80% 30%, #00ffd555, transparent 40%),
+    radial-gradient(circle at 50% 80%, #ff7cff55, transparent 40%);
+  animation: moveBg 18s infinite alternate;
+  z-index:-1;
+}
+
+@keyframes moveBg{
+  to{transform:scale(1.2)}
+}
+
+.glass-nav{
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+.hero h1{font-size:3.8rem;font-weight:700}
+.hero h3 span{color:var(--accent)}
+
+.section{padding:110px 0}
+.section-title{color:var(--accent);margin-bottom:25px}
+
+.glass-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.hover-float{transition:.4s}
+.hover-float:hover{transform:translateY(-10px) scale(1.02)}
+
+.skill-icon{font-size:32px;color:var(--accent);margin-bottom:10px}
+
+.tech span{
+  display:inline-block;
+  margin:5px;
+  padding:6px 14px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  font-size:.75rem;
+}
+
+/* CERTIFICATIONS */
+.cert-glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+.cert-glass i{
+  font-size:32px;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+/* ACHIEVEMENT */
+.achievement-glass{
+  max-width:600px;
+  margin:auto;
+  text-align:center;
+  padding:40px;
+  border-radius:25px;
+  background:linear-gradient(135deg, rgba(124,124,255,.25), rgba(0,255,213,.15));
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  box-shadow:0 15px 50px rgba(0,0,0,.4);
+}
+.achievement-glass i{
+  font-size:40px;
+  color:gold;
+  margin-bottom:15px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+}
